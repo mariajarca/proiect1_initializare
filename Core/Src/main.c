@@ -24,6 +24,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "Button.h"
+#include "Led.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -88,7 +89,8 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  LedInit();
+  LedSetFrequency(5);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -101,6 +103,9 @@ int main(void)
 	//HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
 	//HAL_Delay(1000);
 	//ButtonToggleLink();
+	  if (ButtonIsPressed()) LedBlink();
+	  else HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+
   }
   /* USER CODE END 3 */
 }

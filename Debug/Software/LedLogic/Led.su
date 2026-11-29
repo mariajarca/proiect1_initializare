@@ -1,0 +1,3 @@
+../Software/LedLogic/Led.c:4:6:LedInit	8	static
+../Software/LedLogic/Led.c:9:6:LedSetFrequency	16	static
+../Software/LedLogic/Led.c:14:6:LedBlink	16	static

@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 void LedInit();
-void LedBlink();
+void LedBlinkLink();
 void LedSetFrequency(uint32_t hz);
 void LedOff();
 

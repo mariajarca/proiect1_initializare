@@ -3,6 +3,6 @@
 
 #include <stdint.h>
 
-void ButtonToggleLink();
+uint8_t ButtonToggleLink();
 
 #endif

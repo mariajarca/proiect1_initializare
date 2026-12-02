@@ -96,21 +96,21 @@ int main(void)
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
-  {
-    /* USER CODE END WHILE */
+    {
+      /* USER CODE END WHILE */
 
-    /* USER CODE BEGIN 3 */
-	  if(ButtonToggleLink())
-	  	blinkOn = !blinkOn;
+      /* USER CODE BEGIN 3 */
+  	  if(ButtonToggleLink())
+  	  	blinkOn = !blinkOn;
 
-	  if(blinkOn)
-	  	LedBlinkLink();
-	  else
-	  	LedOff();
+  	  if(blinkOn)
+  	  	LedBlinkLink();
+  	  else
+  	  	LedOff();
 
-  /* USER CODE END 3 */
-}
-
+    }
+    /* USER CODE END 3 */
+  }
 /**
   * @brief System Clock Configuration
   * @retval None

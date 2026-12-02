@@ -1,3 +1,4 @@
 ../Software/LedLogic/Led.c:4:6:LedInit	1
-../Software/LedLogic/Led.c:9:6:LedSetFrequency	1
-../Software/LedLogic/Led.c:14:6:LedBlink	3
+../Software/LedLogic/Led.c:10:6:LedSetFrequency	2
+../Software/LedLogic/Led.c:17:6:LedBlinkLink	2
+../Software/LedLogic/Led.c:25:6:LedOff	1

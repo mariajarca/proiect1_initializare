@@ -4,7 +4,8 @@
 #include <stdint.h>
 #include "stm32f0xx_hal.h"
 
-uint8_t ledFrequency = 1;
-uint8_t ledLastChange = 1;
+uint32_t ledFrequency = 2;
+uint32_t ledLastChange = 0;
+uint32_t ledHalfPeriod = 250;
 
 #endif

@@ -4,24 +4,25 @@
 void LedInit()
 {
 	ledLastChange = HAL_GetTick();
+	LedSetFrequency(ledFrequency);
 }
 
-void LedSetFrequency(uint8_t hz)
+void LedSetFrequency(uint32_t hz)
 {
-    ledFrequency = hz;
+	if(hz == 0) return;
+	ledFrequency = hz;
+	ledHalfPeriod = 1000 / (2 * ledFrequency);
 }
 
-void LedBlink()
+void LedBlinkLink()
 {
-	uint8_t halfPeriod;
+	if(HAL_GetTick() - ledLastChange >= ledHalfPeriod){
+		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+		ledLastChange = HAL_GetTick();
+	}
+}
 
-	if(ledFrequency == 0) return;
-
-	halfPeriod = 1000 / (2 * ledFrequency);
-
-	 if (HAL_GetTick() - ledLastChange >= halfPeriod)
-	    {
-	        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
-	        ledLastChange = HAL_GetTick();
-	    }
+void LedOff()
+{
+	HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
 }

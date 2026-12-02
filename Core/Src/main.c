@@ -45,7 +45,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint8_t blinkOn = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -100,13 +100,14 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	//HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
-	//HAL_Delay(1000);
-	//ButtonToggleLink();
-	  if (ButtonIsPressed()) LedBlink();
-	  else HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+	  if(ButtonToggleLink())
+	  	blinkOn = !blinkOn;
 
-  }
+	  if(blinkOn)
+	  	LedBlinkLink();
+	  else
+	  	LedOff();
+
   /* USER CODE END 3 */
 }
 

@@ -1,8 +1,8 @@
 #ifndef _BUTTON_H_
 #define _BUTTON_H_
 
-//void ButtonToggleLink();
+#include <stdint.h>
 
-int ButtonIsPressed();
+void ButtonToggleLink();
 
 #endif

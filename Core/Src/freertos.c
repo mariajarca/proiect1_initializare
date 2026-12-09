@@ -25,7 +25,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "Led.h"
+#include "Button.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -129,6 +130,7 @@ void StartButtonTask(void *argument)
   for(;;)
   {
     osDelay(1);
+    ButtonToggleLink();
   }
   /* USER CODE END StartButtonTask */
 }
@@ -147,6 +149,8 @@ void StartLedTask(void *argument)
   for(;;)
   {
     osDelay(1);
+    if(!ButtonToggleLink())
+    	LedBlinkLink();
   }
   /* USER CODE END StartLedTask */
 }

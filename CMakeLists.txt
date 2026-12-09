@@ -47,8 +47,12 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     ${CMAKE_CURRENT_SOURCE_DIR}/Software/LedLogic/Led.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Software/ButtonLogic/Button.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Software/RTOS/Rtos.c
+    
     ${CMAKE_CURRENT_SOURCE_DIR}/Software/LedLogic/Led.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Software/ButtonLogic/Button.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/Software/RTOS/Rtos.h
+    
 )
 
 # Add include paths

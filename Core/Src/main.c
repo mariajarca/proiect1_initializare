@@ -25,6 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "Button.h"
 #include "Led.h"
+#include "Rtos.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -91,6 +92,9 @@ int main(void)
   /* USER CODE BEGIN 2 */
   LedInit();
   LedSetFrequency(5);
+  RtosAddTask(ButtonTask, 10);
+  RtosAddTask(LedTask, 5);
+  RtosStart();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -100,14 +104,6 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-  	  if(ButtonToggleLink())
-  	  	blinkOn = !blinkOn;
-
-  	  if(blinkOn)
-  	  	LedBlinkLink();
-  	  else
-  	  	LedOff();
-
     }
   /* USER CODE END 3 */
 }

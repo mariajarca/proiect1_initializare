@@ -46,7 +46,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
-
+uint8_t buttonStatus = 0;
 /* USER CODE END Variables */
 /* Definitions for Button */
 osThreadId_t ButtonHandle;
@@ -129,8 +129,9 @@ void StartButtonTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    osDelay(1);
-    ButtonToggleLink();
+    osDelay(20);
+    if(ButtonToggleLink())
+    	buttonStatus = !buttonStatus;
   }
   /* USER CODE END StartButtonTask */
 }
@@ -146,11 +147,14 @@ void StartLedTask(void *argument)
 {
   /* USER CODE BEGIN StartLedTask */
   /* Infinite loop */
-  for(;;)
+	LedInit();
+	LedSetFrequency(5);
+	for(;;)
   {
-    osDelay(1);
-    if(!ButtonToggleLink())
-    	LedBlinkLink();
+	  osDelay(10);
+	  if(buttonStatus)
+		  LedBlinkLink();
+	  else LedOff();
   }
   /* USER CODE END StartLedTask */
 }

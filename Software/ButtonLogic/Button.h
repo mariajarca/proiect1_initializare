@@ -4,5 +4,6 @@
 #include <stdint.h>
 
 uint8_t ButtonToggleLink();
+void ButtonTask();
 
 #endif

@@ -7,5 +7,6 @@ void LedInit();
 void LedBlinkLink();
 void LedSetFrequency(uint32_t hz);
 void LedOff();
+void LedTask();
 
 #endif

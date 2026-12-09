@@ -1,6 +1,8 @@
 #include "Led.h"
 #include "Led_I.h"
 
+extern uint8_t blinkOn;
+
 void LedInit()
 {
 	ledLastChange = HAL_GetTick();
@@ -25,4 +27,12 @@ void LedBlinkLink()
 void LedOff()
 {
 	HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+}
+
+void LedTask()
+{
+	if(blinkOn)
+		LedBlinkLink();
+	else
+		LedOff();
 }

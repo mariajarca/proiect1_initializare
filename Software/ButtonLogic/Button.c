@@ -1,6 +1,8 @@
 #include "Button.h"
 #include "Button_I.h"
 
+extern uint8_t blinkOn;
+
 uint8_t ButtonToggleLink()
 {
 	uint8_t pressed = 0;
@@ -16,4 +18,10 @@ uint8_t ButtonToggleLink()
 		}
 	}
 	return pressed;
+}
+
+void ButtonTask()
+{
+	if(ButtonToggleLink())
+		blinkOn = !blinkOn;
 }

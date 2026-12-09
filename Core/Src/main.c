@@ -97,9 +97,9 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
     {
-      /* USER CODE END WHILE */
+    /* USER CODE END WHILE */
 
-      /* USER CODE BEGIN 3 */
+    /* USER CODE BEGIN 3 */
   	  if(ButtonToggleLink())
   	  	blinkOn = !blinkOn;
 
@@ -109,8 +109,9 @@ int main(void)
   	  	LedOff();
 
     }
-    /* USER CODE END 3 */
-  }
+  /* USER CODE END 3 */
+}
+
 /**
   * @brief System Clock Configuration
   * @retval None

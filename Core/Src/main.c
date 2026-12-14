@@ -24,8 +24,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "Button.h"
-#include "Led.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,7 +45,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint8_t blinkOn = 0;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -91,8 +90,7 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  LedInit();
-  LedSetFrequency(5);
+
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -111,14 +109,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-  	  if(ButtonToggleLink())
-  	  	blinkOn = !blinkOn;
-
-  	  if(blinkOn)
-  	  	LedBlinkLink();
-  	  else
-  	  	LedOff();
-
+  	 
     }
   /* USER CODE END 3 */
 }
